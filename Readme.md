@@ -49,7 +49,7 @@ O **Lista de Ramais** centraliza todos os contatos internos (nome, e-mail, ramal
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/seu-usuario/lista-de-ramais.git
+git clone https://github.com/lucianoTiberio/lista-de-ramais-django.git
 cd lista-de-ramais
 
 # 2. Crie e ative um ambiente virtual
