@@ -1,0 +1,12 @@
+2026-07-29 11:12:45,979 - INFO - Watching for file changes with StatReloader
+2026-07-29 11:13:54,215 - INFO - Funcionário "teste" foi editado por "admin".
+2026-07-29 11:14:10,441 - INFO - C:\Users\ti22\PycharmProjects\ListaDeRamais\app_listaderamais\views.py changed, reloading.
+2026-07-29 11:14:10,982 - INFO - Watching for file changes with StatReloader
+2026-07-29 11:14:16,229 - INFO - Funcionário "teste" foi removido pelo usuário "admin".
+2026-07-29 11:14:32,480 - INFO - Funcionário "teste 2" foi Criado por "admin".
+2026-07-29 11:19:16,954 - INFO - C:\Users\ti22\PycharmProjects\ListaDeRamais\app_listaderamais\views.py changed, reloading.
+2026-07-29 11:19:17,675 - INFO - Watching for file changes with StatReloader
+2026-07-29 11:20:18,741 - INFO - C:\Users\ti22\PycharmProjects\ListaDeRamais\app_listaderamais\views.py changed, reloading.
+2026-07-29 11:20:19,372 - INFO - Watching for file changes with StatReloader
+2026-07-29 11:23:51,466 - INFO - C:\Users\ti22\PycharmProjects\ListaDeRamais\app_listaderamais\views.py changed, reloading.
+2026-07-29 11:23:52,055 - INFO - Watching for file changes with StatReloader

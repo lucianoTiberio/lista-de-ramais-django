@@ -1,0 +1,91 @@
+{% extends "app_listaderamais/base.html" %}
+
+{% block title %}Lista de Ramais{% endblock %}
+
+{% block content %}
+
+    <form method="GET" action="{% url 'home' %}" class="mb-4 d-flex">
+        <input type="text" name="pesquisa" value="{{ termo_pesquisa }}" class="form-control form-control-lg shadow-sm me-2" placeholder="Pesquisar por nome, ramal, setor ou filial...">
+        <button type="submit" class="btn btn-primary btn-lg px-4">Buscar</button>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg ms-2 px-4 d-flex align-items-center">Limpar</a>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Ramal</th>
+                <th>Setor</th>
+                <th>Filial</th>
+                {% if user.is_authenticated %}
+                <th>Opções</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody id="tabelaRamais">
+            {% for pessoa in funcionarios %}
+                <tr>
+                    <td>{{ pessoa.nome }}</td>
+                    <td>{{ pessoa.email }}</td>
+                    <td>{{ pessoa.ramal }}</td>
+                    <td>{{ pessoa.setor }}</td>
+                    <td>{{ pessoa.filial }}</td>
+                    {% if user.is_authenticated %}
+                    <td>
+                        <!-- Botão de Editar (Você pode colocar a URL certa de editar aqui depois) -->
+                        <a href="{% url 'editar_cadastro' pessoa.id %}" class="btn btn-outline-warning btn-sm">Editar</a>
+
+                        <!-- Botão de Excluir CORRIGIDO: com aspas, pessoa.id, e no botão vermelho -->
+                        <a href="{% url 'excluir_cadastro' pessoa.id %}" class="btn btn-outline-danger btn-sm">Excluir</a>
+                    </td>
+                </tr>
+                {% endif %}
+            {% empty %}
+                <tr>
+                    <!-- Colspan ajustado para 6 colunas -->
+                    <td colspan="6" class="text-center">Nenhum funcionário cadastrado ainda.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    </table>
+
+    <!-- BARRA DE PAGINAÇÃO -->
+    <nav class="mt-4" aria-label="Navegação de páginas">
+        <ul class="pagination justify-content-center">
+
+            <!-- Botão ANTERIOR -->
+            {% if funcionarios.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ funcionarios.previous_page_number }}&pesquisa={{ termo_pesquisa }}">Anterior</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Anterior</span>
+                </li>
+            {% endif %}
+
+            <!-- Mostrador da página atual -->
+            <li class="page-item active">
+                <span class="page-link">
+                    Página {{ funcionarios.number }} de {{ funcionarios.paginator.num_pages }}
+                </span>
+            </li>
+
+            <!-- Botão PRÓXIMA -->
+            {% if funcionarios.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ funcionarios.next_page_number }}&pesquisa={{ termo_pesquisa }}">Próxima</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Próxima</span>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+
+{% endblock %}
